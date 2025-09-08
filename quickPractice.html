@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Road Safety - Quick Practice Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              inter: ['Inter', 'sans-serif'],
+              poppins: ['Poppins', 'sans-serif'],
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.6s ease-out',
+              'slide-up': 'slideUp 0.5s ease-out',
+              'bounce-gentle': 'bounceGentle 0.6s ease-out',
+              'pulse-soft': 'pulseSoft 2s infinite',
+              'float': 'float 3s ease-in-out infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              slideUp: {
+                '0%': { opacity: '0', transform: 'translateY(30px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              bounceGentle: {
+                '0%, 20%, 50%, 80%, 100%': { transform: 'translateY(0)' },
+                '40%': { transform: 'translateY(-6px)' },
+                '60%': { transform: 'translateY(-3px)' },
+              },
+              pulseSoft: {
+                '0%, 100%': { transform: 'scale(1)' },
+                '50%': { transform: 'scale(1.05)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        font-family: 'Inter', 'Poppins', sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 25%, #f0fdfa 50%, #ecfdf5 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+      }
+
+      .option-button {
+        transition: all 0.3s ease;
+        background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+        border: 2px solid #e2e8f0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .option-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+        transition: left 0.5s;
+      }
+
+      .option-button:hover::before {
+        left: 100%;
+      }
+
+      .option-button:hover {
+        border-color: #3b82f6;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
+      }
+
+      .option-button.selected {
+        background: linear-gradient(145deg, #dbeafe 0%, #bfdbfe 100%);
+        border-color: #3b82f6;
+        color: #1e40af;
+      }
+
+      .option-button.correct {
+        background: linear-gradient(145deg, #dcfce7 0%, #bbf7d0 100%);
+        border-color: #22c55e;
+        color: #166534;
+      }
+
+      .option-button.incorrect {
+        background: linear-gradient(145deg, #fee2e2 0%, #fecaca 100%);
+        border-color: #ef4444;
+        color: #991b1b;
+      }
+
+      .nav-button {
+        transition: all 0.3s ease;
+        background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+        border: 1px solid #e2e8f0;
+        width: 40px;
+        height: 40px;
+      }
+
+      .nav-button:hover {
+        background: linear-gradient(145deg, #3b82f6 0%, #1d4ed8 100%);
+        color: white;
+        transform: scale(1.1);
+      }
+
+      .nav-button.current {
+        background: linear-gradient(145deg, #f59e0b 0%, #d97706 100%);
+        color: white;
+        box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+      }
+
+      .nav-button.answered {
+        background: linear-gradient(145deg, #10b981 0%, #059669 100%);
+        color: white;
+      }
+
+      .progress-bar {
+        background: linear-gradient(90deg, #0ea5e9, #06b6d4, #10b981);
+      }
+
+      .floating-icon {
+        animation: float 4s ease-in-out infinite;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #0ea5e9 0%, #0891b2 50%, #10b981 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .score-counter {
+        background: linear-gradient(135deg, #059669, #0d9488);
+      }
+
+      .btn-primary {
+        background: linear-gradient(145deg, #3b82f6 0%, #1d4ed8 100%);
+        box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(145deg, #1d4ed8 0%, #1e3a8a 100%);
+        box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4);
+        transform: translateY(-2px);
+      }
+
+      .btn-success {
+        background: linear-gradient(145deg, #10b981 0%, #059669 100%);
+        box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+      }
+
+      .result-card {
+        background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+        border: 2px solid #e2e8f0;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+      }
+
+      .score-circle {
+        background: conic-gradient(from 0deg, #3b82f6, #8b5cf6, #06b6d4, #3b82f6);
+        padding: 4px;
+        border-radius: 50%;
+      }
+
+      #question-nav::-webkit-scrollbar {
+        width: 4px;
+      }
+      #question-nav::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      #question-nav::-webkit-scrollbar-thumb {
+        background-color: rgba(147, 197, 253, 0.5);
+        border-radius: 4px;
+      }
+      .dark #question-nav::-webkit-scrollbar-thumb {
+        background-color: rgba(30, 64, 175, 0.5);
+      }
+
+      .navigator-button {
+        transition: all 0.2s ease;
+        position: relative;
+      }
+
+      .question-navigator {
+        width: 120px !important;
+      }
+
+      .question-navigator:hover {
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      /* Desktop Layout */
+      @media (min-width: 768px) {
+        #mcq-container {
+          margin-left: 180px;
+          padding-right: 5rem;
+        }
+        
+        .question-navigator {
+          display: flex !important;
+        }
+        
+        #mobile-nav-btn {
+          display: none !important;
+        }
+      }
+
+      /* Mobile Layout */
+      @media (max-width: 767px) {
+        .question-navigator {
+          display: none !important;
+        }
+        
+        #mcq-container {
+          margin-left: 0;
+          padding-right: 0;
+          padding-bottom: 100px;
+        }
+        
+        body {
+          background-attachment: scroll;
+        }
+        
+        .floating-icon {
+          animation: none;
+        }
+        
+        /* Mobile Header Adjustments */
+        header .container {
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+        
+        header h1 {
+          font-size: 1.25rem;
+        }
+        
+        header p {
+          font-size: 0.75rem;
+        }
+        
+        /* Mobile Hero Section */
+        main .text-center h1 {
+          font-size: 2.5rem;
+        }
+        
+        main .text-center p {
+          font-size: 1rem;
+          padding: 0 1rem;
+        }
+        
+        .floating-icon {
+          display: none;
+        }
+        
+        /* Mobile Navigation Drawer Improvements */
+        #nav-drawer {
+          backdrop-filter: blur(10px);
+        }
+        
+        #nav-drawer .glass {
+          background: rgba(255, 255, 255, 0.98);
+          backdrop-filter: blur(30px);
+          border: 2px solid rgba(255, 255, 255, 0.5);
+          box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        #drawer-question-nav {
+          gap: 0.75rem;
+        }
+        
+        #drawer-question-nav .nav-button {
+          width: 45px;
+          height: 45px;
+          font-size: 1rem;
+          font-weight: 600;
+        }
+        
+        /* Mobile Button Styling */
+        #mobile-nav-btn {
+          background: linear-gradient(145deg, #0ea5e9 0%, #0891b2 50%, #10b981 100%);
+          box-shadow: 0 10px 30px rgba(14, 165, 233, 0.4);
+          animation: pulse-soft 2s infinite;
+        }
+        
+        #mobile-nav-btn:hover {
+          transform: scale(1.1);
+          box-shadow: 0 15px 40px rgba(14, 165, 233, 0.6);
+        }
+        
+        /* Mobile Results Modal */
+        #results-modal .result-card {
+          margin: 1rem;
+          padding: 1.5rem;
+        }
+        
+        #results-modal .score-circle {
+          width: 6rem;
+          height: 6rem;
+        }
+        
+        #results-modal .score-circle .bg-white {
+          width: 5rem;
+          height: 5rem;
+        }
+        
+        #results-modal h2 {
+          font-size: 1.75rem;
+        }
+        
+        #results-modal .grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+        
+        #results-modal .flex {
+          flex-direction: column;
+          gap: 1rem;
+        }
+        
+        #results-modal button {
+          width: 100%;
+          padding: 1rem;
+        }
+        
+        /* Mobile Footer */
+        footer .flex {
+          flex-direction: column;
+          text-align: center;
+          gap: 1rem;
+        }
+        
+        footer .flex .flex:last-child {
+          flex-direction: row;
+          justify-content: center;
+        }
+        
+        /* Mobile Option Buttons */
+        .option-button {
+          padding: 1rem;
+          font-size: 0.95rem;
+          text-align: left;
+        }
+        
+        /* Mobile Progress Indicator */
+        .glass.p-6 {
+          padding: 1rem;
+        }
+        
+        /* Mobile Question Content */
+        .space-y-6 {
+          gap: 1rem;
+        }
+        
+        /* Improve touch targets */
+        button, .nav-button, .option-button {
+          min-height: 44px;
+          min-width: 44px;
+        }
+        
+        /* Mobile Typography */
+        .text-5xl, .text-6xl {
+          font-size: 2.5rem;
+        }
+        
+        .text-4xl {
+          font-size: 2rem;
+        }
+        
+        .text-3xl {
+          font-size: 1.75rem;
+        }
+        
+        .text-2xl {
+          font-size: 1.5rem;
+        }
+        
+        .text-xl {
+          font-size: 1.125rem;
+        }
+      }
+
+      /* Small Mobile Devices */
+      @media (max-width: 480px) {
+        .container {
+          padding-left: 0.75rem;
+          padding-right: 0.75rem;
+        }
+        
+        main .text-center h1 {
+          font-size: 2rem;
+        }
+        
+        #drawer-question-nav {
+          grid-template-columns: repeat(5, 1fr);
+        }
+        
+        #drawer-question-nav .nav-button {
+          width: 40px;
+          height: 40px;
+          font-size: 0.875rem;
+        }
+        
+        #mobile-nav-btn {
+          width: 60px;
+          height: 60px;
+          bottom: 1rem;
+          right: 1rem;
+        }
+        
+        .option-button {
+          padding: 0.75rem;
+          font-size: 0.875rem;
+        }
+      }
+
+      /* Landscape Mobile */
+      @media (max-width: 767px) and (orientation: landscape) {
+        main .text-center {
+          margin-bottom: 2rem;
+        }
+        
+        main .text-center h1 {
+          font-size: 2rem;
+        }
+        
+        main .text-center p {
+          font-size: 0.875rem;
+        }
+        
+        #mcq-container {
+          padding-bottom: 80px;
+        }
+        
+        #mobile-nav-btn {
+          width: 50px;
+          height: 50px;
+          bottom: 0.5rem;
+          right: 0.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="font-inter min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="glass sticky top-0 z-50 border-b border-white/30">
+      <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+          <div class="w-12 h-12 bg-gradient-to-br from-sky-500 via-cyan-500 to-teal-500 rounded-2xl flex items-center justify-center floating-icon shadow-lg">
+            <i class="fas fa-graduation-cap text-white text-xl"></i>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold gradient-text">Road Safety Practice Hub</h1>
+            <p class="text-sm text-gray-600">Master Your Knowledge</p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-6">
+          <div class="hidden md:flex items-center space-x-4 px-4 py-2 bg-gradient-to-r from-emerald-50 to-cyan-50 rounded-full border border-emerald-200">
+            <div class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse"></div>
+            <span class="text-sm font-medium text-emerald-700">Practice Mode</span>
+          </div>
+          <button onclick="location.href='index.html'" class="px-4 md:px-6 py-2 md:py-3 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 text-white font-semibold rounded-2xl hover:from-emerald-600 hover:via-teal-600 hover:to-cyan-600 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl text-sm md:text-base" aria-label="Return to Home">
+            <i class="fas fa-home mr-2"></i>Home
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-6 py-10">
+      <div class="text-center mb-12 animate-fade-in">
+        <div class="inline-flex items-center space-x-4 mb-6">
+          <div class="w-16 h-16 bg-gradient-to-br from-emerald-400 via-cyan-400 to-sky-400 rounded-3xl flex items-center justify-center shadow-2xl floating-icon">
+            <i class="fas fa-brain text-white text-2xl"></i>
+          </div>
+          <h1 class="text-5xl md:text-6xl font-bold gradient-text">
+            Road Safety Practice Test
+          </h1>
+          <div class="w-16 h-16 bg-gradient-to-br from-teal-400 via-cyan-400 to-blue-400 rounded-3xl flex items-center justify-center shadow-2xl floating-icon" style="animation-delay: -1s;">
+            <i class="fas fa-rocket text-white text-2xl"></i>
+          </div>
+        </div>
+        <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+          Challenge yourself with our comprehensive road safety practice platform. 
+          <span class="font-semibold text-sky-600">Track your progress</span> and 
+          <span class="font-semibold text-teal-600">improve your knowledge</span> with every question.
+        </p>
+      </div>
+
+      <div class="flex gap-8 relative">
+        <!-- Question Navigator -->
+        <aside class="question-navigator fixed left-6 top-32 w-[120px] h-[calc(100vh-16rem)] glass rounded-3xl shadow-2xl p-4 flex flex-col z-40">
+          <div class="text-center mb-6">
+            <div class="w-12 h-12 bg-gradient-to-br from-sky-500 to-teal-500 rounded-xl flex items-center justify-center mx-auto shadow-lg">
+              <i class="fas fa-compass text-white text-lg"></i>
+            </div>
+            <h3 class="text-sm font-bold bg-gradient-to-r from-sky-600 to-teal-600 bg-clip-text text-transparent mt-2">Navigator</h3>
+          </div>
+          <div id="question-nav" class="overflow-y-auto flex-1 pr-2 scrollbar-thin scrollbar-thumb-blue-300 scrollbar-track-transparent">
+            <div class="grid grid-cols-2 gap-2"></div>
+          </div>
+        </aside>
+
+        <!-- Mobile Nav Button -->
+        <button id="mobile-nav-btn" class="md:hidden fixed bottom-6 right-6 z-50 w-16 h-16 bg-gradient-to-br from-sky-500 via-cyan-500 to-teal-500 text-white rounded-2xl shadow-2xl flex items-center justify-center text-2xl" aria-label="Open Question Navigator">
+          <i class="fas fa-compass"></i>
+        </button>
+
+        <!-- MCQ Container -->
+        <div id="mcq-container" class="flex-grow max-w-5xl mx-auto animate-fade-in">
+          <!-- Questions will be loaded here by quickPractice.js -->
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="nav-drawer" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-end z-50 md:hidden transform translate-y-full transition-transform duration-300">
+          <div class="glass w-full rounded-t-3xl p-6 max-h-[70vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-2xl font-bold gradient-text">
+                <i class="fas fa-compass mr-2"></i>Question Navigator
+              </h3>
+              <button id="close-nav-drawer" class="w-10 h-10 bg-gradient-to-br from-red-400 to-orange-400 rounded-xl flex items-center justify-center hover:from-red-500 hover:to-orange-500 transition-all duration-300 transform hover:scale-110 shadow-lg" aria-label="Close Question Navigator">
+                <i class="fas fa-times text-white"></i>
+              </button>
+            </div>
+            <div id="drawer-question-nav" class="grid grid-cols-6 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+      <div class="result-card max-w-2xl w-full rounded-3xl p-8 text-center animate-bounce-gentle">
+        <div class="score-circle w-32 h-32 mx-auto mb-6 rounded-full flex items-center justify-center">
+          <div class="bg-white w-28 h-28 rounded-full flex items-center justify-center">
+            <div>
+              <div class="text-3xl font-bold text-gray-800" id="score-percentage">0%</div>
+              <div class="text-sm text-gray-600">Score</div>
+            </div>
+          </div>
+        </div>
+        <h2 class="text-3xl font-bold gradient-text mb-4">Test Complete!</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-2xl border border-green-200">
+            <div class="text-3xl font-bold text-green-600 mb-2" id="correct-answers">0</div>
+            <div class="text-green-700 font-medium">Correct Answers</div>
+          </div>
+          <div class="bg-gradient-to-br from-red-50 to-rose-50 p-6 rounded-2xl border border-red-200">
+            <div class="text-3xl font-bold text-red-600 mb-2" id="incorrect-answers">0</div>
+            <div class="text-red-700 font-medium">Incorrect Answers</div>
+          </div>
+          <div class="bg-gradient-to-br from-blue-50 to-sky-50 p-6 rounded-2xl border border-blue-200">
+            <div class="text-3xl font-bold text-blue-600 mb-2" id="accuracy-rate">0%</div>
+            <div class="text-blue-700 font-medium">Accuracy Rate</div>
+          </div>
+        </div>
+        <div class="flex gap-4 justify-center">
+          <button onclick="retakeTest()" class="btn-primary text-white px-8 py-4 rounded-2xl font-semibold text-lg" aria-label="Retake Test">
+            <i class="fas fa-redo mr-2"></i>Retake Test
+          </button>
+          <button onclick="location.href='index.html'" class="px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold rounded-2xl hover:from-emerald-600 hover:to-teal-600 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl text-lg" aria-label="Go to Home">
+            <i class="fas fa-home mr-2"></i>Go Home
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="glass mt-auto border-t border-white/30">
+      <div class="container mx-auto px-6 py-8">
+        <div class="flex flex-col md:flex-row items-center justify-between">
+          <div class="flex items-center space-x-4 mb-4 md:mb-0">
+            <div class="w-10 h-10 bg-gradient-to-br from-sky-500 to-teal-500 rounded-xl flex items-center justify-center floating-icon">
+              <i class="fas fa-graduation-cap text-white text-sm"></i>
+            </div>
+            <span class="text-gray-600 font-medium">© <span id="current-year"></span> Road Safety Practice Hub. Empowering learners worldwide.</span>
+          </div>
+          <div class="flex items-center space-x-6">
+            <a href="#" class="text-gray-500 hover:text-sky-600 transition-all duration-300 transform hover:scale-125" aria-label="Twitter">
+              <i class="fab fa-twitter text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-500 hover:text-cyan-600 transition-all duration-300 transform hover:scale-125" aria-label="Facebook">
+              <i class="fab fa-facebook text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-500 hover:text-teal-600 transition-all duration-300 transform hover:scale-125" aria-label="LinkedIn">
+              <i class="fab fa-linkedin text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-500 hover:text-emerald-600 transition-all duration-300 transform hover:scale-125" aria-label="Instagram">
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Basic JavaScript for navigation and UI
+      let currentQuestionIndex = 0;
+      let userAnswers = {};
+      let totalQuestions = 0;
+
+      // Initialize the quiz
+      function initQuiz() {
+        try {
+          // Set current year in footer
+          document.getElementById('current-year').textContent = new Date().getFullYear();
+          // Total questions and question loading handled by quickPractice.js
+          generateNavigator();
+          updateProgress();
+          
+          // Mobile navigation
+          document.getElementById('mobile-nav-btn').onclick = () => {
+            document.getElementById('nav-drawer').classList.remove('translate-y-full');
+          };
+
+          document.getElementById('close-nav-drawer').onclick = () => {
+            document.getElementById('nav-drawer').classList.add('translate-y-full');
+          };
+
+          document.getElementById('nav-drawer').onclick = (e) => {
+            if (e.target.id === 'nav-drawer') {
+              document.getElementById('nav-drawer').classList.add('translate-y-full');
+            }
+          };
+        } catch (error) {
+          console.error('Error initializing quiz:', error);
+          document.getElementById('mcq-container').innerHTML = '<p class="text-red-600">Error initializing quiz. Please try again later.</p>';
+        }
+      }
+
+      // Generate question navigator
+      function generateNavigator() {
+        const nav = document.querySelector('#question-nav .grid');
+        const drawerNav = document.getElementById('drawer-question-nav');
+        
+        nav.innerHTML = '';
+        drawerNav.innerHTML = '';
+        
+        for (let i = 0; i < totalQuestions; i++) {
+          const button = document.createElement('button');
+          button.className = 'nav-button rounded-xl flex items-center justify-center text-sm font-semibold';
+          button.textContent = i + 1;
+          button.setAttribute('aria-label', `Go to question ${i + 1}`);
+          button.onclick = () => loadQuestion(i);
+          nav.appendChild(button);
+          
+          const drawerButton = document.createElement('button');
+          drawerButton.className = 'nav-button rounded-xl flex items-center justify-center text-sm font-semibold';
+          drawerButton.textContent = i + 1;
+          drawerButton.setAttribute('aria-label', `Go to question ${i + 1}`);
+          drawerButton.onclick = () => {
+            loadQuestion(i);
+            document.getElementById('nav-drawer').classList.add('translate-y-full');
+          };
+          drawerNav.appendChild(drawerButton);
+        }
+      }
+
+      // Placeholder functions to be overridden or supplemented by quickPractice.js
+      function loadQuestion(index) {
+        currentQuestionIndex = index;
+        // Question loading handled by quickPractice.js
+        updateNavigator();
+      }
+
+      function selectAnswer(optionIndex) {
+        userAnswers[currentQuestionIndex] = optionIndex;
+        updateNavigator();
+        updateProgress();
+      }
+
+      function nextQuestion() {
+        if (currentQuestionIndex < totalQuestions - 1) {
+          loadQuestion(currentQuestionIndex + 1);
+        }
+      }
+
+      function previousQuestion() {
+        if (currentQuestionIndex > 0) {
+          loadQuestion(currentQuestionIndex - 1);
+        }
+      }
+
+      function updateNavigator() {
+        const buttons = document.querySelectorAll('.nav-button');
+        buttons.forEach((button, index) => {
+          button.classList.remove('current', 'answered');
+          if (index === currentQuestionIndex) {
+            button.classList.add('current');
+          } else if (userAnswers.hasOwnProperty(index)) {
+            button.classList.add('answered');
+          }
+        });
+      }
+
+      function updateProgress() {
+        const answered = Object.keys(userAnswers).length;
+        const progress = totalQuestions ? Math.round((answered / totalQuestions) * 100) : 0;
+        // Progress update in question area handled by quickPractice.js
+      }
+
+      function finishQuiz() {
+        // Finish logic handled by quickPractice.js
+        document.getElementById('results-modal').classList.remove('hidden');
+      }
+
+      function retakeTest() {
+        userAnswers = {};
+        currentQuestionIndex = 0;
+        document.getElementById('results-modal').classList.add('hidden');
+        loadQuestion(0);
+        updateProgress();
+        updateNavigator();
+      }
+
+      // Initialize quiz when page loads
+      document.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+    <script type="module" src="./quickPractice.js"></script>
+    <script type="module" src="./config.js"></script>
+  </body>
+</html>
